@@ -13,7 +13,7 @@ executing the /cc command or the Jar may apply unwanted irreversible changes
 (even though the plugin version has an undo function),
 so BACKUP YOUR WORLDS AND FILES
 
-##CommandCorrect in Minecraft
+## CommandCorrect in Minecraft
 
 That said let's start with this guide to a world of looking forward to command changes in future Minecraft versions!
 
@@ -183,7 +183,7 @@ YOU SAID THIS CAN BE USED WITHOUT MINECRAFT AT ALL. HOW?
 Ah, yes, perfect timing! Now that you know how the plugin works,
 let's take care of the
 
-##Dedicated Version
+## Dedicated Version
 
 If the Jar is executed it will generate a config in the now existent "CommandCorrector" folder
 and another "Dedicated" folder.
@@ -249,7 +249,7 @@ In this case: All the lines that do not contain the word `not`.
 So thats what your correction would look like: `"Hi, I'm" : "Hello," | "not"`
 
 
-##Regex
+## Regex
 
 ALRIGHT
 THIS IS NOT THE AVERAGE QUESTIONEER SPEAKING, IT'S ME!
