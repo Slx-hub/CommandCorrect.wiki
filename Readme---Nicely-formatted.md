@@ -1,9 +1,13 @@
 # --=CommandCorrect=--
 
 CommandCorrect is a Minecraft plugin / Standalone Jar for mass text formatting.
+
 It is used by specifying rules for the corrector to find and replace text.
+
 This can be done either with plain text or, for the pros out there, with regex and other helpful features.
+
 If you intend to use this Jar as Minecraft plugin, stay right here, the tutorial starts right away.
+
 If you want to use it as standalone Jar for mcfunctions or other files, you may skip down to "Dedicated Version".
 
 **BACKUP YOUR WORLDS AND FILES**
