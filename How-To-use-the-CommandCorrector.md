@@ -214,9 +214,9 @@ so a file like this:
 	
 will be read in "append" mode as "First line\nSecond line\nThird line"
 ###### Note: This \n is a single, special character. If you want to use it in your pattern,
-you'll have to use `;?(\n)`so it's not taken literally.
-You'll learn about the meaning of this in the next part called "Regex".
-To split your string into multiple lines, use ";\" as in the minecraft syntax.
+###### you'll have to use `;?(\n)`so it's not taken literally.
+###### You'll learn about the meaning of this in the next part called "Regex".
+###### To split your string into multiple lines, use ";\\" as in the minecraft syntax.
 
 If you're a cool guy that has read the upper "Minecraft" part anyway there wont be much new stuff coming until the "Regex" Headline
 For everyone else i will explain how to make the software do what you want using the config.
