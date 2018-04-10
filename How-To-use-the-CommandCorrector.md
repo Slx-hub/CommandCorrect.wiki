@@ -204,7 +204,7 @@ With the second way, you can also add the parameter "append".
 By default, the dedicated corrector corrects each line individually,
 but there might be some cases where you want multiple lines to be corrected.
 For that, you can use "append" which interprets the file as one single, long line,
-with the individual lines seperated by your Systems line seperator. In case of Windows it's "\r\n". (Linux is just "\n", and Mac is "\r")
+with the individual lines seperated with "\n".
 
 so a file like this:
 
@@ -212,7 +212,11 @@ so a file like this:
 	Second line
 	Third line
 	
-will be read in "append" mode as "First line\r\nSecond line\r\nThird line"
+will be read in "append" mode as "First line\nSecond line\nThird line"
+###### Note: This \n is a single, special character. If you want to use it in your pattern,
+you'll have to use `;?(\n)`so it's not taken literally.
+You'll learn about the meaning of this in the next part called "Regex".
+To split your string into multiple lines, use ";\" as in the minecraft syntax.
 
 If you're a cool guy that has read the upper "Minecraft" part anyway there wont be much new stuff coming until the "Regex" Headline
 For everyone else i will explain how to make the software do what you want using the config.
