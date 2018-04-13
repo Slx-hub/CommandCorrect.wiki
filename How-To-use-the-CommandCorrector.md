@@ -104,7 +104,6 @@ this time you have a command that contains `Hi, I'm Pete!`
 and you once again want it to change to `Hello, Pete!`.
 
 The resulting command will be: `/cc 5 /; Hi, I'm ;/ Hello,`.
-The last line-break can be left away, as it is redundant.
 
 BUT THERE WAS ANOTHER PARAMETER... ASSERTIONS?
 
@@ -188,7 +187,7 @@ let's take care of the
 
 If the Jar is executed it will generate a config in the now existent "CommandCorrector" folder
 and another "Dedicated" folder.
-In there, you can put all files you want to be corrected. The files can be in any format that a editor like notepad can read.
+In there, you can put all files you want to be corrected. The files can be in any format that an editor like notepad can read.
 Examples are .txt, .yml, .mcfunction, .xml
 
 In this case, the corrections you want to apply can only be defined over the config!
@@ -214,9 +213,10 @@ so a file like this:
 	
 will be read in "append" mode as "First line\nSecond line\nThird line"
 ###### Note: This \n is a single, special character. If you want to use it in your pattern,
-###### you'll have to use `;?(\n)`so it's not taken literally.
+###### you'll have to use `;?(\n)`so the `\` is not taken literally.
 ###### You'll learn about the meaning of this in the next part called "Regex".
 ###### To split your string into multiple lines, use `;\` as in the minecraft syntax.
+###### (which means ;\ gets replaced with your systems line seperator after)
 
 If you're a cool guy that has read the upper "Minecraft" part anyway there wont be much new stuff coming until the "Regex" Headline
 For everyone else i will explain how to make the software do what you want using the config.
@@ -244,7 +244,8 @@ and the replacement > `Hello`.
 So your full command is `"Hi" : "Hello" | ""`
 
 About the last, in this example empty piece, the assertion.
-In some cases, you only want the correction to be happening when you can be sure, that a certain string is NOT the your line corrected.
+In some cases, you only want the correction to be happening when you can be sure, that a certain string is NOT the your line corrected. This (in most cases) empty string HAS to be placed there, otherwise it won't get accepted.
+That's because the parser might interpret weird shit on rare conditions if the assertions would be optional.
 
 Another example:
 this time, you have a lot of lines that either contain `Hi, I'm <MyName>!` or `Hi, I'm not <MyName>!`
@@ -257,8 +258,6 @@ So thats what your correction would look like: `"Hi, I'm" : "Hello," | "not"`
 ## Regex
 
 ALRIGHT
-THIS IS NOT THE AVERAGE QUESTIONEER SPEAKING, IT'S ME!
-I WANT TO MAKE SURE NO ONE MISSES THIS PART.
 
 UP UNTIL THIS POINT, YOU CAN USE THIS PLUGIN TO THE SMALLEST EXTEND,
 BUT TO CONTINUE IT IS REQUIRED THAT YOU HAVE AT LEAST BASIC UNDERSTANDING OF REGEX (JAVA FLAVORED)
@@ -266,8 +265,10 @@ IF YOU DON'T NEED ANY OF THE FOLLOWING FUNCTIONS YOU MAY LEAVE THIS TUTORIAL AT 
 THANKS FOR PARTICIPATING AND HAVE FUN!
 
 Now for the nerds out there:
+Glad you stayed ;)
+
 I'm not gonna give you a detailed tutorial about regex, there are lots of good ones out there in the internet.
-From now on, i'll just assume that you know regex, if not, come back to this point once you do.
+From now on, i'll just assume that you know regex (java flavored), if not, come back to this point once you do.
 (i heavily recommend regex101.com for getting used to, and later trying out regex patterns before executing them in my plugin)
 
 Oooookay now for the beefy stuff.
@@ -299,9 +300,9 @@ my regex interpreter will then see [c=1] as character class and proceed to repla
 so a command like "[c=1]" will turn into [[limit=1][limit=1][limit=1]]
 not really average-user friendly...
 
-thats why i interpret the pattern as string, but as regex is awesome shit i had to think of a way to "mark" parts where regex can stick it's nose in.
+thats why i interpret the pattern as string, but as regex is awesome shit, so i had to think of a way to "mark" parts where regex can stick it's nose in.
 i basically had two choices. mark at the beginning of the string, that the whole thing is a regex pattern,
-(which puts you in charge for escaping all these special characters like "()[]^$+*?")
+(which puts you in charge for escaping all these special characters like "\/()[]{}?*+.$^|")
 but the problem with that is, that i still have all these special functions that you will get to know later,
 which need a special wrapping again, so i chose to interpret all as string and mark any part that contains regex.
 
@@ -312,7 +313,7 @@ That means, you can use cool regex stuff like /1 to use the content of the first
 
 Ok, short recap, to define a regex group, use ";?()", and to re-use what was found in this group, use ;:(1) in the target string.
 
-Basically every defined ";?()" in the pattern will reserve a number, if used or not.
+Basically EVERY defined group, should it be ";?()" or ";>()<;" or any "normal" regex group inside of the first 2 will reserve a number, if used or not.
 That means, this pattern ";?(.) , ;?(.) , ;?(.)" for this input "A , B , C"
 will result for a target like this ";:(1) , ;:(2)" in "A , B"
 
@@ -345,7 +346,7 @@ You guessed it, there is!
 
 To notify the user wherever a correction was applied, you can specify the spot in the target string like this:
 "Notification right here: ;!(Notification text in here!)"
-NOTE: for the notification text you can only use \w ( a-zA-Z0-9_) and " .,!?"
+NOTE: for the notification text you can only use \w ( =[a-zA-Z0-9_]) and " .,!?"
 
 The second one isn't that straight forward, but a lot more useful.
 It is like the simple group-insert ";:(1)", but with a lot more functionality.
@@ -366,15 +367,15 @@ This will be replaced, before anything else in here will be interpreted, so lets
 "This is ;:1(a test):(test):;;:1(no test):!(test):;"
 
 Now what do we have here?
-;:1 is like ;:(1). I defines that we're talking about the capturing group 1.
+;:1( is like ;:(1). I defines that we're talking about the capturing group 1.
 After that a string (a test) followed by a ":" and another string (test) and the endDefinition ":;"
 Everything after that is another use of this function, so let's care for ";:1(a test):(test):;" for now
 
-What this does is, it checks if the group equals the string in the right brackets, and if it does,
+What this does is, it checks if the group ( ;:1 ) equals the string in the right brackets, and if it does,
 it inserts the string from the left bracketpair into the output string
 (else it just will be left out)
 
-You can also check if it's everything but said string with an exclamation mark before the bracket, as in example 2:
+You can also check if it's NOT said string with an exclamation mark before the bracket, as in example 2:
 ";:1(no test):!(test):;"
 
 NOTE: The asserting string (right) will be interpreted as regex pattern, and as all the casuals are left behind by now,
@@ -413,13 +414,17 @@ The solution is this:
 To understand what it does, let's take the left one: ";>(g|gamemode)<;".
 ";><;" again defines the start and end of this special function.
 For the inside, we have a regex-like syntax.
-In that way, it just matches "g" or "gamemode" and puts the result into the capturing group.
+In regex, it just matches "g" or "gamemode" and puts the result into the capturing group.
 In this case, it's almost the same, it matches any of these arguments, but if successful,
 puts the last (right) argument into the capturing group.
 This is useful, if you have many abbreviations / symbols / synonyms, but you want / need it to be in a single way.
 As seen for example "survival" meant in this context the same as "s" or "0", but in 1.13 it is the only accepted keyword.
-This sadly doesn't work with the input or pattern containing any regex interpreted special characters ( \/()[]{}?*+.$^| ), i may look into this at some point
+Once again, you'll have to escape regex interpreted special characters ( \/()[]{}?*+.$^| ) on your own, if needed.
 
+This structure supports regex statements as well but:
+NOTE: The whole ;>(...)|(...)|(...)<; will be seen as ONE capture group. (the ones inside will be escaped during parsing)
+HOWEVER if you define own "classical" groups inside, they will not be escaped and have to be considered when setting the output groups. The last argument of this structure (...|...|...|this one) HAS to be in plain string, the only exception being regex capture groups. That means you can f.ex use this: ;>(.* (\d+)|This is the found number: \2)<;
+(It's \2 because the whole matched string is obviously \1 (in this case being whatever matched ".* (\d+)" ) )
 
 But that's it! You can now call yourself an expert in using the CommandCorrector.
 Have fun with it ;)
