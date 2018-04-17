@@ -241,11 +241,10 @@ and you want it to say `Hello, Pete!`.
 Just tell the Jar what it has to find > `Hi`
 and the replacement > `Hello`.
 
-So your full command is `"Hi" : "Hello" | ""`
+So your full command is `"Hi" : "Hello"`
 
-About the last, in this example empty piece, the assertion.
-In some cases, you only want the correction to be happening when you can be sure, that a certain string is NOT the your line corrected. This (in most cases) empty string HAS to be placed there, otherwise it won't get accepted.
-That's because the parser might interpret weird shit on rare conditions if the assertions would be optional.
+About the last part, the assertion:
+In some cases, you only want the correction to be happening when you can be sure, that a certain string is NOT the your line corrected.
 
 Another example:
 this time, you have a lot of lines that either contain `Hi, I'm <MyName>!` or `Hi, I'm not <MyName>!`
@@ -268,7 +267,8 @@ Now for the nerds out there:
 Glad you stayed ;)
 
 I'm not gonna give you a detailed tutorial about regex, there are lots of good ones out there in the internet.
-From now on, i'll just assume that you know regex (java flavored), if not, come back to this point once you do.
+(http://www.rexegg.com/ for example)
+From now on, i'll just assume that you know regex (java flavored, but for most applications, something like PCRE will do), if not, come back to this point once you do.
 (i heavily recommend regex101.com for getting used to, and later trying out regex patterns before executing them in my plugin)
 
 Oooookay now for the beefy stuff.
@@ -425,6 +425,12 @@ This structure supports regex statements as well but:
 NOTE: The whole ;>(...)|(...)|(...)<; will be seen as ONE capture group. (the ones inside will be escaped during parsing)
 HOWEVER if you define own "classical" groups inside, they will not be escaped and have to be considered when setting the output groups. The last argument of this structure (...|...|...|this one) HAS to be in plain string, the only exception being regex capture groups. That means you can f.ex use this: ;>(.* (\d+)|This is the found number: \2)<;
 (It's \2 because the whole matched string is obviously \1 (in this case being whatever matched ".* (\d+)" ) )
+
+One more thing:
+Remember assertions? So far they've been looking through your whole input string to find what you told them and proceed to skip to the next. Now that you can match strings without even knowing their content, it might be useful to limit that assertion on just what you're matching at that time. If you start the assertion with `L;`, it will only be checked "locally".
+For example
+pattern: `;?(te.*st)`, input1: `This is no test`, input2: `This is a tenost`, assertion1: `no` assertion2: `L;no`
+the pattern won't match with assertion 1, but with assertion 2, input1 matches, because the "no" isn't inside the matched area "test".
 
 But that's it! You can now call yourself an expert in using the CommandCorrector.
 Have fun with it ;)
