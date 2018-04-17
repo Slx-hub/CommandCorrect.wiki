@@ -431,7 +431,7 @@ Remember assertions? So far they've been looking through your whole input string
 
 For example
 
-pattern: `;?(te.*st)`, input1: `This is no test`, input2: `This is a tenost`, assertion1: `no` assertion2: `L;no`
+pattern: `;?(te.*st)`, input1: `no test`, input2: `tenost`, assertion1: `no` assertion2: `L;no`
 the pattern won't match with assertion 1, but with assertion 2, input1 matches, because the "no" isn't inside the matched area "test".
 
 But that's it! You can now call yourself an expert in using the CommandCorrector.
