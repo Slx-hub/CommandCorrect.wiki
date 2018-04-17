@@ -269,7 +269,7 @@ Glad you stayed ;)
 I'm not gonna give you a detailed tutorial about regex, there are lots of good ones out there in the internet.
 (http://www.rexegg.com/ for example)
 From now on, i'll just assume that you know regex (java flavored, but for most applications, something like PCRE will do), if not, come back to this point once you do.
-(i heavily recommend regex101.com for getting used to, and later trying out regex patterns before executing them in my plugin)
+(i heavily recommend https://regex101.com/ for getting used to, and later trying out regex patterns before executing them in my plugin)
 
 Oooookay now for the beefy stuff.
 The following syntax will be for any "pattern" and "target" no matter if you use it in the dedicated version, in /cc, in /cct or /ccf
