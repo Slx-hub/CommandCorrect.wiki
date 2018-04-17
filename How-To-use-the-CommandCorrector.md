@@ -428,7 +428,9 @@ HOWEVER if you define own "classical" groups inside, they will not be escaped an
 
 One more thing:
 Remember assertions? So far they've been looking through your whole input string to find what you told them and proceed to skip to the next. Now that you can match strings without even knowing their content, it might be useful to limit that assertion on just what you're matching at that time. If you start the assertion with `L;`, it will only be checked "locally".
+
 For example
+
 pattern: `;?(te.*st)`, input1: `This is no test`, input2: `This is a tenost`, assertion1: `no` assertion2: `L;no`
 the pattern won't match with assertion 1, but with assertion 2, input1 matches, because the "no" isn't inside the matched area "test".
 
