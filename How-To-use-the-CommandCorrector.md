@@ -431,9 +431,31 @@ Remember assertions? So far they've been looking through your whole input string
 
 For example
 
-pattern: `;?(te.*st)`, input1: `no test`, input2: `tenost`, assertion1: `no` assertion2: `L;no`
-the pattern won't match with assertion 1, but with assertion 2, input1 matches, because the "no" isn't inside the matched area "test".
+pattern: `;?(te.*st)`, input1: `no test`, assertion1: `no` assertion2: `L;no`
+the pattern won't match with assertion 1, but with assertion 2, the input matches, because the "no" isn't inside the matched area "test".
 
 But that's it! You can now call yourself an expert in using the CommandCorrector.
 Have fun with it ;)
 If you experience any bugs, open up an issue on the github page https://github.com/SlaxXxX/CommandCorrect/issues
+
+New with 8.0.0:
+You can now make use of counters!
+They're used to increment each time they match, specified in the target string.
+
+Have an example:
+
+target: `;*(counter,0) ;+(counter,0) ;+(counter,1)`
+
+The first part `;*(counter,0)` defines a new counter named "counter" with the start value 0.
+The name of the counter must only contain letters, aka symbols from \w
+This part will be removed from the target, it will not appear in your replacement string.
+Every further use of ;+() will insert the specified counter and increment it after with the specified value.
+
+Possible values for start and increment are positive / negative numbers, with or without decimals, and fractions:
+f.ex.: 3  -47  -3.45  1/5  -15/4
+
+By default, decimals are cut from counter values when put into the output string.
+If you want it to be a point number, your counter name must start with `D;` (fractions are not possible)
+
+Also note that fractions are converted to doubles, so they might not be perfectly accurate.
+In case of wanting to increment every third use, rather use 0.333333333334 than 1/3, double approximation is weird..
